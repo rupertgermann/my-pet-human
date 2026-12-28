@@ -141,9 +141,15 @@ try{
     await event('touchStart',jump);await frames(9);await event('touchEnd',jump);await frames(9)
     const once=await checkpoint()
     assert.equal(once.jumps,after.jumps+1,'Releasing jump repeated the action')
-    await steer(1);await event('touchCancel');await frames(7)
+    await steer(1);await event('touchCancel')
+    // Chromium can acknowledge the CDP command before the page receives pointercancel.
+    // Wait for delivery before advancing seven frames in one JavaScript task.
+    await page.waitForFunction(()=>window.touchLog.some(([type,id])=>type==='pointercancel'&&id==='joystick'),
+      null,{polling:10,timeout:3000})
+    await frames(7)
     const stopped=await checkpoint()
-    assert(Math.hypot(stopped.savedCat.x-once.savedCat.x,stopped.savedCat.z-once.savedCat.z)<.55,'A cancelled joystick kept moving')
+    const travel=Math.hypot(stopped.savedCat.x-once.savedCat.x,stopped.savedCat.z-once.savedCat.z)
+    assert(travel<.55,'A cancelled joystick kept moving: '+travel)
     const events=await page.evaluate(()=>window.touchLog)
     for(const id of ['jump','meow','action']){
       assert(events.some(([kind,key,device,primary])=>kind==='pointerdown'&&key===id&&device==='touch'&&!primary),'No second finger on '+id)
