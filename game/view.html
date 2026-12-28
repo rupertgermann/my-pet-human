@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#633c36">
+<title>My Pet Human · A day on four paws</title>
+<meta name="description" content="You're the cat. The human is your pet. Wake them up, make sure they eat and take over the keyboard in this 3D game for desktop and mobile.">
+<meta property="og:title" content="My Pet Human">
+<meta property="og:type" content="website">
+<meta property="og:description" content="You're the cat. The human is your pet. Pick one of six cats and spend a day looking after your human.">
+<link rel="icon" href="data:,">
+<!--STYLES-->
+</head>
+<body data-screen="title">
+<div id="sky" aria-hidden="true"><div class="sunset"></div><div class="night"></div>
+  <div class="cloud a"></div><div class="cloud b"></div><div class="cloud c"></div><div class="cloud d"></div>
+  <div class="stars"></div>
+</div>
+<canvas id="world" aria-label="3D apartment. Tap the floor to walk or tap an object to use it."></canvas>
+<div id="shade"></div>
+<div class="utility" id="utility">
+  <div class="languages" role="group" aria-label="Language">
+    <button lang="en" data-lang="en" aria-label="English" title="English" aria-pressed="true">EN</button>
+    <button lang="de" data-lang="de" aria-label="Deutsch" title="Deutsch" aria-pressed="false">DE</button>
+  </div>
+  <button class="key" id="audio" aria-label="Sound" title="Sound" data-icon="sound"></button>
+  <button class="key" id="help" aria-label="How to play" title="How to play" data-icon="help"></button>
+  <button class="key" id="pause" aria-label="Pause" title="Pause (Esc)" data-icon="pause" hidden></button>
+</div>
+<main id="intro">
+  <div id="cover">
+    <h1 id="brand"></h1>
+    <p id="tagline">You’re the cat. The human is your pet.</p>
+    <form id="choose" class="paper" autocomplete="off">
+      <div class="section-head"><h2>Who are you?</h2><span id="breed"></span></div>
+      <div id="cast" role="group" aria-label="Choose a cat"></div>
+      <label id="human-name"><span>Your human</span><span class="field"><input id="name" maxlength="16" spellcheck="false" aria-label="Your human’s name" value="Alex"><i data-icon="edit"></i></span></label>
+      <div id="people" class="people" role="group" aria-label="Your human"></div>
+      <button id="play" class="primary" type="submit"><i data-icon="paw"></i><span>Start game</span></button>
+    </form>
+  </div>
+  <button id="license" type="button">Source &amp; license</button>
+  <div id="cat-comment" class="speech" hidden></div>
+</main>
+<section id="hud" hidden aria-label="Game">
+  <div id="status" class="paper">
+    <div class="what"><button id="person-button" type="button" aria-label="Change human" title="Change human"><img alt="" id="person-image"><span id="person-name"></span></button><span id="condition"></span></div>
+    <div id="needs"></div>
+  </div>
+  <div id="calendar" class="paper"><i id="sky-icon" data-icon="day"></i><span id="day"></span><b id="time"></b></div>
+  <div id="extra">
+    <button id="album" class="key" title="Paw Album" aria-label="Paw Album" data-icon="star"></button>
+    <button id="map" class="key" title="Apartment overview (Tab)" aria-label="Apartment overview" data-icon="home"></button>
+    <button id="zoomin" class="key zoom" title="Zoom in (+)" aria-label="Zoom in" data-icon="zoomIn"></button>
+    <button id="zoomout" class="key zoom" title="Zoom out (−)" aria-label="Zoom out" data-icon="zoomOut"></button>
+  </div>
+  <div id="markers"></div>
+  <div id="speech" class="speech" role="status" hidden></div>
+  <div id="notice" hidden><i></i><b></b></div>
+  <div id="map-hint" hidden>Where to?</div>
+  <div id="dock">
+  <div id="joystick" role="group" aria-label="Drag to walk"><div><i data-icon="paw"></i></div></div>
+  <div id="left-controls">
+    <button class="key pet-face" id="change" aria-label="Change cat" title="Change cat"><img alt="" id="avatar"></button>
+    <button class="key" id="meow" aria-label="Meow" title="Meow (M)"><i data-icon="meow"></i><kbd>M</kbd></button>
+    <button class="key" id="jump" aria-label="Jump" title="Jump (Space)"><i data-icon="jump"></i><kbd>␣</kbd></button>
+  </div>
+  <div id="prompt">
+    <button id="goal" class="paper" aria-label="Next action"><i id="goal-icon"></i><span><small id="goal-info"></small><b id="goal-title"></b></span></button>
+  </div>
+  <button id="action" class="key" aria-label="Action"><i data-icon="paw"></i><span>Action</span><kbd>E</kbd></button>
+  </div>
+  <div id="touchpad" hidden><div></div></div>
+</section>
+<div id="modal" hidden><div class="paper" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="dialog"></div></div>
+<div id="loading"><div class="loading-paw"></div><b>The cat is stretching …</b></div>
+<noscript><style>#loading,#intro,#utility{display:none}</style><p style="position:relative;text-align:center;padding:2rem">Enable JavaScript to play My Pet Human.</p></noscript>
+<script id="legal" type="application/json"><!--LEGAL--></script>
+<!--GAME-->
+</body></html>

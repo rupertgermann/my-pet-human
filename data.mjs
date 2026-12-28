@@ -1,0 +1,20 @@
+export const cats=[
+  {id:'A', name:'Milo', type:'Kurzhaar', line:'Schlanker Körper, schmaler Ringelschwanz', coat:'Rot getigert',
+   body:[8,8,17,6.6], head:[12,10,9,9.5,14.4], eyes:[3.38,4.85,2.38,2.85], ear:4, leg:3, paw:3.3, muzzle:1.55,
+   tail:[[70,3.6,2.66],[57,3.55,2.6],[35,3.3,2.55],[13,3.1,2.5],[-7,2.95,2.45],[-39,2.8,2.4]]},
+  {id:'B', name:'Pip', type:'Kätzchen', line:'Großer Kopf, kurze Beine und breite Pfoten', coat:'Schwarz-weiß',
+   body:[10,9,13,4.5], head:[16,13,11,7.3,13.8], eyes:[4.14,5.98,3.45,3.84], ear:4, leg:3.6, paw:4.2, muzzle:1.25,
+   tail:[[67,3.55,3.5],[41,3.4,3.45],[7,3.35,3.4],[-25,3,3.3],[-68,2.64,3.15]]},
+  {id:'C', name:'Momo', type:'Langhaar', line:'Breite Halskrause und buschiger Schwanz', coat:'Dreifarbig',
+   body:[11,11,17,5.5], head:[14,11,11,9.7,14.9], eyes:[3.7,5.34,2.7,2.99], ear:5, leg:3.65,paw:4.1,muzzle:1.8,
+   tail:[[90,3.45,4.15],[78,3.45,5.35],[60,3.36,6.1],[38,3.2,6.55],[7,2.7,6.05],[-21,2.4,4.85],[-50,2.15,3.25]]},
+  {id:'D', name:'Suki', type:'Siamkatze', line:'Lange Beine, hohe Ohren und feiner Schwanz', coat:'Siam',
+   body:[7,7,17,8.35],head:[12,10,9,10.75,14.65],eyes:[3.1,4.94,2.65,2.82],ear:6,leg:2.55,paw:2.95,muzzle:1.55,
+   tail:[[83,3.7,2.4],[65,3.5,2.35],[40,3.3,2.31],[8,3.25,2.25],[-7,3.3,2.2],[10,3.1,2.1],[42,2.6,2.05]]},
+  {id:'E', name:'Lear', type:'Russisch Blau', line:'Schmale Taille, lange Beine und eine feine Schwanzspitze', coat:'Schieferblau',
+   body:[7,7.5,17.5,7.5], head:[12,10,9.5,10.45,14.95], eyes:[3.18,5.08,2.88,2.96], ear:5.5, leg:2.72, paw:3.1, muzzle:1.55,
+   tail:[[70,3.8,2.52],[52,3.4,2.48],[28,3.25,2.39],[8,3.3,2.32],[-3,3.25,2.26],[-23,2.8,2.17],[-57,2.25,2.0]]},
+  {id:'F', name:'Loki', type:'Russisch Blau', line:'Runde Wangen und ein kleines Bäuchlein', coat:'Silberblau',
+   body:[8.5,8.5,17.5,6.6], head:[13,10.5,10,9.85,15.2], eyes:[3.48,5.25,3.1,3.28], ear:5, leg:3.14, paw:3.55, muzzle:1.7,
+   tail:[[79,3.55,3.2],[61,3.45,3.36],[35,3.34,3.43],[7,3.25,3.4],[-24,2.94,3.28],[-58,2.58,2.97],[-87,1.8,2.56]]}
+]

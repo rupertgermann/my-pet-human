@@ -1,0 +1,509 @@
+// Original 16-pixel sprites. The extra pixel around each drawing is the cocoa outline.
+const inks = {
+  k:'#492f2e', e:'#90503a', n:'#c97b43', t:'#e89b55', h:'#ffc781',
+  w:'#fffdf0', c:'#ffe8b5', y:'#ffe362', o:'#ffae30',
+  p:'#ffafa0', r:'#ff685d', d:'#cf4150',
+  l:'#c5f6ef', b:'#6ad8e5', a:'#3488ad',
+  f:'#a8ecbd', g:'#39bf9e', s:'#257b74', m:'#a69590'
+}
+const sprite = {
+  paw:`
+....hh..hh
+...hwh..hwh
+...htn..htn
+.hh.nn..nn.hh
+hwh........hwh
+htn..hhhh..htn
+.nn.hwwhth.nn
+...hwhhtttn
+..hwhhtttttn
+.httttttttttn
+.httttttttttn
+.ntttnnnntttn
+..nnn....nnn`,
+  heart:`
+..rrr....rrr
+.rpprr..rpppr
+rpwwrrrprrrrrd
+rpwprrrrrrrrrd
+rprrrrrrrrrrrd
+rrrrrrrrrrrrdd
+.rrrrrrrrrrdd
+..rrrrrrrrdd
+...rrrrrrdd
+....rrrrdd
+.....rrdd
+......dd`,
+  food:`
+....tttttt
+..thhhhhhttn
+.thcccccchhtn
+thcwwccccchhtn
+thcwccccccchtn
+thcccccyyychtn
+.nhcccywyychn
+..tcccyyyoctn
+..tcccooocctn
+..tcccccccctn
+..tccccccchtn
+..thhhhhhhhtn
+..nttttttttnn
+...nnnnnnnnn`,
+  water:`
+......b
+.....lb
+.....lbb
+....llbbb
+...llbbbba
+..llbbbbbba
+..lwbbbbbbba
+.lwwbbbbbbba
+.lwbbbbbbbbaa
+.lwbbbbbbbbaa
+.bbbbbbbbbaaa
+..bbbbbbaaaa
+...bbaaaaaa
+....aaaaaa`,
+  energy:`
+......yyyyy
+.....ywyyyo
+.....ywyyo
+....ywyyo
+...ywyyo
+..ywyyoooooo
+..yyyyyyyyyo
+.oooooyyyyo
+.....oyyyo
+....oyyyo
+....oyyo
+...oyyo
+...oyo
+...o`,
+  bed:`
+n
+th
+th..cccc
+th.cwwccggggg
+th.cccllbffggs
+tnkkkkkkbggggs
+thwwwwwwbggggs
+thccccccggggss
+thtttttttttttn
+tnnnnnnnnnnnnn
+ne..........ne
+ne..........ne`,
+  alarm:`
+.rrr......rrr
+rprrd.kk.drrrd
+rprd.rrrr.drrd
+.rdrrrddrrrdd
+..rrkcwwckrd
+.rrkcckccckrd
+.rkcwckccwckd
+.rkckckkkckkd
+.dkcwccccwckd
+.drkcckccckrd
+..drkcccckrd
+...ddrrrrdd
+..ke.dddd.ek
+..e........e`,
+  play:`
+....rrrr
+..rrpppprr
+.rppddrrppr
+.rddprddrrrd
+rdprdrrrddrd
+rprdrprrrrdd
+rrdrprdrprdd
+rdrprdrprdrr
+.rrrdrprdrdd
+.rddrprdrdd..p
+..rrrdrddd..pr
+....dddd..ppd
+.......dddd`,
+  desk:`
+..eeeeeeeeee
+.ekkkkkkkkkke
+.eklllllllbae
+.eklwwlllbbae
+.eklwlllbbbae
+.ekllllbbbbae
+.ekllbbbbbaae
+.ekbbbbbbbaae
+.ekkkkkkkkkke
+.mmmmmmmmmmmm
+mwwwwmmmmmmmmn
+.ennnnnnnnnne`,
+  sofa:`
+..gggggggggg
+.gfffffsffffg
+.ggggggsggggs
+.ggggggsggggs
+ffgssssssssffg
+fgskkkkkkkksgs
+ggsffffffffsgs
+ggsggggggggsgs
+gssggggggggsss
+.ssssssssssss
+..ee......ee`,
+  box:`
+..hhhh..hhhh
+.thhht..thhht
+hhhnnnnnnnnhhh
+..eeeeeeeeee
+..ekkkkkkkke
+..neeeeeeeen
+.hhhhhhhhnnth
+hcccccccctnnth
+..tttttttnne
+..tttccctnne
+..tttccctnne
+..tttccctnne
+..nnnnnnneee`,
+  cup:`
+....c..c
+...w..w
+....c..c
+..cccccccc
+.cweeeeeecc
+.cnnnnnnnncww
+.cwwwwwwwwckwc
+.cwrprrrrpckwc
+.cwrrwrrrdcww
+.cwrrrrrrdc
+.cpprrrrddc
+..cpppppdc
+...cccccc`,
+  tower:`
+...t......t
+...hhhhhhhh
+...nnnnnnnn
+......ht
+......nt..cccc
+......ht..tttn
+..hhhhhhhh.nt
+..tttttttn.ht
+..ttneentn.nt
+..tneeeenn.ht
+..tneeeenn.nt
+..tneeeenn.ht
+.hhhhhhhhhhhhn
+.nnnnnnnnnnnne`,
+  fish:`
+.......aa
+.....abba
+....blbbba..lb
+..blllllbba.lb
+.bllwllllbbaab
+blklwllbbbbbbb
+blklwllbbbbbba
+blllwllbbbbaaa
+.bblwbbbbba.aa
+..bbbaaaab..aa
+....aabbaa
+......aa`,
+  meow:`
+..wwwwwwwwww
+.wkwwwwwwwwkw
+wwkekwwwwkekww
+wwkhheeeehhkww
+wwkhhhhhhhhkww
+wwkhkhhhhkhkww
+wwkhkhrrhkhkww
+wwwkhhhhhhkwww
+cwwwkkkkkkwwwc
+.ccwwwwwwwwcc
+..ccwccccccc
+..cwc
+..cc`,
+  jump:`
+......ff
+.....fggf
+....fggggf
+...fggggggf
+..fggggggggf
+.fggggggggggf
+.ssssggggssss
+.....fggs
+.....fggs
+.....fggs
+.....sggs
+
+...ssssssss`,
+  star:`
+......yy
+......yo
+.....ywyo
+.....ywyo
+yyyyywwyyyyyoo
+oywwwwyyyyyyoo
+.oyyyyyyyyyoo
+..oyyyyyyyoo
+...oyyyyyyo
+...yyyyyyyo
+..oyyyoyyyoo
+..oyyo..oyoo
+..oo......oo`,
+  moon:`
+.....yy
+...ywy
+..ywy
+.ywy......y
+.ywy.....ywy
+ywy.......y
+ywy
+ywy
+yyyy........y
+.yyyy......yo
+.yyyyyyyyyyo
+..oyyyyyyyo
+...oooyooo
+.....ooo`,
+  sound:`
+......b
+.....lb...b
+....llb....b
+...bllb.b...b
+bbbbllb..b..b
+bllbllb..b..b
+bbbbllb..b..b
+aaabllb..b..b
+...abbb.b...b
+....abb....b
+.....ab...b
+......a`,
+  muted:`
+......m
+.....cm
+....ccm
+...mccm.r...r
+mmmmccm.dr.rd
+mccmccm..drd
+mmmmccm...r
+eeemccm..drd
+...emmm.dr.rd
+....emm.r...r
+.....em
+......e`,
+  music:`
+..........gg
+......gggggg
+...gggffffff
+...gffffggsg
+...gfggg..sg
+...sg.....sg
+...sg.....sg
+...sg...ggsg
+...sg..gffgs
+.gggg..ggggs
+gffgs...sss
+ggggs
+.sss`,
+  pause:`
+yyyo..yyyo
+ywyo..ywyo
+ywyo..ywyo
+yyyo..yyyo
+yyyo..yyyo
+yyyo..yyyo
+yyyo..yyyo
+yyyo..yyyo
+yyyo..yyyo
+yyyo..yyyo
+oooo..oooo`,
+  skip:`
+ll........blb
+lbb.......blb
+lbbbb.....blb
+lbbbbbb...blb
+lbbbbbbbb.blb
+lbbbbbbbb.blb
+lbbbbbb...blb
+lbbbb.....blb
+lbb.......blb
+bb........aaa`,
+  close:`
+.rr......rr
+rprr....rprr
+rrprd..rprrd
+.rrprdrprrd
+..rrrprrrd
+...rrprrd
+...rrrrrd
+..rrrrrrrd
+.rrrrddrrrd
+rrrrd..drrrd
+rrrd....drrd
+.dd......dd`,
+  help:`
+...bbbbbb
+..blllllbba
+.bllbbbbbbba
+.bbb....bbba
+.aaa....bbba
+.......bbbaa
+......bbbaa
+.....bbbaa
+....bbbaa
+....aaa
+
+....llb
+....bba`,
+  check:`
+...........g
+..........fgs
+.........fggs
+........fggs
+.......fggs
+.g....fggs
+fgs..fggs
+gggsfggs
+.sggggs
+..sggs
+...ss`,
+  home:`
+......rr
+.....rprr..r
+....rphprd.d
+...rphhhprrd
+..rphhhhhprd
+.rphhhhhhhprd
+rphhhhhhhhhprd
+..hwwwwwwwwh
+..hwweeewcch
+..hwwntnwcch
+..hwwntnwwwh
+..hwwnenwwwh
+..hwwnnnwwwh
+..nnnnnnnnnn`,
+  day:`
+......yy
+..y...oo...y
+.yy........yy
+....yyyyyy
+...yywyyyyo
+...ywyyyyyo
+yo.yyyyyyyo.oy
+yo.yyyyyyyo.oy
+...yyyyyyoo
+...oyyyyooo
+....oooooo
+.yy........yy
+..y...oo...y
+......yy`,
+  pointer:`
+....cc
+...cwwc
+...cwwc
+...cwwc
+...cwwcccc
+...cwckcckcc
+.c.cwckwwkwcc
+cwccwckwwkwkcc
+cwkcwwwwwwwkwc
+.ccwwwwwwwwwwc
+..ccwwwwwwwwc
+...ccwwwwwwcc
+....cccccccc
+....gggggggg`,
+  edit:`
+..........rr
+.........rprd
+........crrrd
+.......yccrd
+......yyycc
+.....yyyyo
+....yyyyo
+...yyyyo
+..yyyyo
+.cyyyo
+.ccoo
+.kcc
+.kk`,
+  redo:`
+.....gggg
+...ggffffgg
+..gggggggggs
+.ggss....sggs
+.fgs......sgs
+.fgs....ffffgg
+.fgs.....gggs
+.fgs......gs
+.ggs
+.sggs
+..sggggggg
+...ssggggs
+.....ssss`,
+  keyboard:`
+.wwwwwwwwwwww
+cwwwwwwwwwwwwc
+cwkwkwkwkwkwkc
+cwccccccccccwc
+cwkwkwkwkwkwkc
+cwccccccccccwc
+cwkwwkkkkwwkwc
+cwwwwwwwwwwwwc
+.mmmmmmmmmmmm`
+}
+for (const [name,sign] of [['zoomIn','+'],['zoomOut','-']]) {
+  const middle = sign === '+' ? 'blwwkwwwba' : 'blwwwwwwba'
+  sprite[name] = `
+...bbbb
+.bllllllb
+${middle}
+${middle}
+blkkkkkwba
+${middle}
+${middle}
+.bwwwwwba
+..baaaaann
+........htn
+.........htn
+..........htn
+...........nn`
+}
+sprite.mood = `
+......yy
+..y...oo...y
+.yy........yy
+....yyyyyy
+...yywyyyyo
+...yykyykyo
+yo.yykyykyo.oy
+yo.ypyyyypo.oy
+...yykyykoo
+...oyykkooo
+....oooooo
+.yy........yy
+..y...oo...y
+......yy`
+
+const paths = new Map()
+function render(sprite) {
+  const rows=sprite.trim().split('\n')
+  const pixels=Array.from({ length:16 },()=>Array(16).fill('.'))
+  const top=Math.floor((16-rows.length)/2)
+  const left=Math.floor((16-Math.max(...rows.map(r=>r.length)))/2)
+  for(const [j,row] of rows.entries())for(const [i,c] of [...row].entries()){
+    if(!inks[c])continue
+    const x=i+left, y=j+top
+    pixels[y][x]=c
+    for(const [u,v] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){
+      if(pixels[v][u]==='.')pixels[v][u]='k'
+    }
+  }
+  const glyphs={}
+  for(const [y,row] of pixels.entries()){
+    for(let x=0;x<16;){
+      const start=x, c=row[x++]
+      while(row[x]===c)x++
+      if(c!=='.')glyphs[c]=(glyphs[c]||'')+'M'+start+' '+y+'h'+(x-start)+'v1H'+start+'z'
+    }
+  }
+  return Object.entries(glyphs).map(([c,path])=>'<path fill="'+inks[c]+'" d="'+path+'"/>').join('')
+}
+
+export function icon(name,size=24){
+  if(!paths.has(name))paths.set(name,render(sprite[name]||sprite.paw))
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" role="presentation" focusable="false">'+paths.get(name)+'</svg>'
+}
