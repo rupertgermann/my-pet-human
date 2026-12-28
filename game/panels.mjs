@@ -44,14 +44,14 @@ export function panelHTML(which,{profile,world,saved,cast,people}){
   }
   if(which==='license'){
     const terms=JSON.parse(document.getElementById('legal').textContent)
-    const repo='https://github.com/rupertgermann/my-pet-human',tag='v'+terms.version
-    const download=repo+'/releases/download/'+tag+'/My-Pet-Human-'+tag+'.zip'
+    const repo='https://github.com/rupertgermann/my-pet-human',tag=terms.sourceTag
+    const download=repo+'/releases/download/'+tag+'/My-Pet-Human.zip'
     const link=(url,caption)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+caption+'</a>'
     const section=(label,content)=>'<details><summary>'+label+'</summary><div class="terms">'+safe(content)+'</div></details>'
     const plain=text=>text.replace(/^#+ /gm,'').replaceAll('**','').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').trim()
     const english=section('English · License 1.0',plain(terms.en))
     const german=section('Deutsch · Lizenz 1.0',plain(terms.de))
-    return close+title(source)+'<p>My Pet Human '+tag+' · Rupert Germann</p>'+
+    return close+title(source)+'<p>My Pet Human v'+terms.version+' · Rupert Germann</p>'+
       '<div class="downloads">'+link(download,t('Download game &amp; source (ZIP)','Spiel &amp; Quellcode laden (ZIP)'))+
       link(repo+'/tree/'+tag,t('Browse the source on GitHub','Quellcode auf GitHub ansehen'))+'</div>'+
       '<p>'+t('This version includes the editable artwork and audio files. The game is licensed for noncommercial use.',

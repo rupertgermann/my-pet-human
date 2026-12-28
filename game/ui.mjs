@@ -60,6 +60,7 @@ function heading(id,r,t){
 }
 export function makeUI(profile,send){
   document.documentElement.classList.toggle('touch',touch)
+  document.documentElement.classList.toggle('embedded',window.self!==window.top)
   const images=window.assets.images
   const t=(en,de)=>profile.lang==='de'?de:en
   let words=wordsFor(profile.lang)

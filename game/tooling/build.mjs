@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto'
 import {mkdirSync,readFileSync as get,writeFileSync as put} from 'node:fs'
 import {basename} from 'node:path'
 import {icon} from '../icons.mjs'
+import {sourceTag} from './source-tag.mjs'
 
 const web=process.argv[2]==='--web'
 if(web)mkdirSync('dist/assets',{recursive:true})
@@ -29,7 +30,7 @@ const css=fonts.map(([family,pkg,file,w])=>{
 const version=JSON.parse(get('package.json','utf8')).version
 const libraryNotices=['three',...fonts.map(f=>f[1]),'esbuild'].map(pkg=>pkg+'\n'+get('node_modules/'+pkg+(pkg==='esbuild'?'/LICENSE.md':'/LICENSE'),'utf8')).join('\n\n')
 const legal={
-  version,en:get('docs/licensing/LICENSE.en.md','utf8'),de:get('docs/licensing/LICENSE.de.md','utf8'),
+  version,sourceTag,en:get('docs/licensing/LICENSE.en.md','utf8'),de:get('docs/licensing/LICENSE.de.md','utf8'),
   adoption:get('LICENSE.md','utf8'),libraries:libraryNotices
 }
 const script='window.assets='+JSON.stringify({images,people,clips})+';\n'+js.outputFiles[0].text

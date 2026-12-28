@@ -1,4 +1,4 @@
-name: Deploy game to GitHub Pages
+name: Publish My Pet Human to GitHub Pages and itch.io
 
 on:
   push:
@@ -33,40 +33,99 @@ jobs:
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm run test:touch
 
-  deploy:
-    if: github.ref == 'refs/heads/main'
+  build:
+    if: github.repository == 'rupertgermann/my-pet-human' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     outputs:
-      version: ${{ steps.game.outputs.version }}
-      offline_hash: ${{ steps.game.outputs.offline_hash }}
+      tag: ${{ steps.package.outputs.tag }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run check
-      - name: Build offline game
-        id: game
-        run: |
-          npm run build
-          test -s My-Pet-Human.html
-          echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
-          echo "offline_hash=$(sha256sum My-Pet-Human.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - run: npm run build
       - run: npm run build:web
         env:
           SITE_URL: https://rupertgermann.github.io/my-pet-human/
+      - name: Package the offline game and matching source
+        id: package
+        run: |
+          tag=$(node game/tooling/source-tag.mjs)
+          grep -Fq "\"sourceTag\":\"$tag\"" My-Pet-Human.html
+          grep -Fq "\"sourceTag\":\"$tag\"" dist/index.html
+          git archive --format=zip --prefix=My-Pet-Human/ --add-file=My-Pet-Human.html --output=My-Pet-Human.zip HEAD
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: game-source
+          path: My-Pet-Human.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  source:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.build.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: game-source
+      - name: Publish one source archive per game build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^web-[0-9a-f]{24}$ ]] || exit 1
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null; then
+            gh release create "$TAG" My-Pet-Human.zip --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "My Pet Human · $TAG" \
+              --notes "Extract [My-Pet-Human.zip](https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/My-Pet-Human.zip) and open My-Pet-Human.html to play offline. The ZIP includes the matching source, editable artwork, original audio and licenses. Noncommercial use only. See LICENSE.md."
+            echo "NEW_RELEASE=true" >> "$GITHUB_ENV"
+          fi
+      - name: Verify the public download before deploying the game
+        shell: bash
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/My-Pet-Human.zip" -o public.zip
+          if [[ "${NEW_RELEASE:-}" == true ]]; then
+            cmp My-Pet-Human.zip public.zip
+          fi
+          unzip -tq public.zip
+          # A new README or workflow can reuse the same game and source.
+          game_files() {
+            unzip -p "$1" 'My-Pet-Human/My-Pet-Human.html' 'My-Pet-Human/game/*' \
+              'My-Pet-Human/*.mjs' 'My-Pet-Human/package*.json' 'My-Pet-Human/source/audio/raw/*.flac' \
+              'My-Pet-Human/source/audio/master.py' 'My-Pet-Human/docs/licensing/*' \
+              'My-Pet-Human/LICENSE.md' 'My-Pet-Human/THIRD_PARTY_NOTICES.md'
+          }
+          game_files My-Pet-Human.zip > expected
+          game_files public.zip | cmp - expected
+
+  deploy:
+    needs: source
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
@@ -94,15 +153,6 @@ jobs:
           test -s web/index.html
           test -s web/game.js
           test -s web/assets/paws.mp3
-      - name: Verify the offline game in the full source release
-        shell: bash
-        env:
-          VERSION: ${{ needs.deploy.outputs.version }}
-          OFFLINE_HASH: ${{ needs.deploy.outputs.offline_hash }}
-        run: |
-          curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/My-Pet-Human-v$VERSION.zip" -o source.zip
-          unzip -p source.zip '*My-Pet-Human.html' > release.html
-          echo "$OFFLINE_HASH  release.html" | sha256sum -c -
       - name: Require an existing itch.io channel
         shell: bash
         run: |

@@ -1,6 +1,6 @@
 # My Pet Human
 
-**[Auf GitHub Pages spielen](https://rupertgermann.github.io/my-pet-human/)** · [Auf ChatGPT Sites spielen](https://my-pet-human.rg-sora.chatgpt.site/) · [Version 1.0.0 mit Quellcode herunterladen](https://github.com/rupertgermann/my-pet-human/releases/download/v1.0.0/My-Pet-Human-v1.0.0.zip)
+**[Auf GitHub Pages spielen](https://rupertgermann.github.io/my-pet-human/)** · [Auf itch.io spielen](https://rupger.itch.io/my-pet-human) · [Auf ChatGPT Sites spielen](https://my-pet-human.rg-sora.chatgpt.site/) · [Version 1.0.0 mit Quellcode herunterladen](https://github.com/rupertgermann/my-pet-human/releases/download/v1.0.0/My-Pet-Human-v1.0.0.zip)
 
 [English](README.md) · **Deutsch**
 
@@ -56,7 +56,7 @@ Beim ersten Start ist Englisch eingestellt. Mit **EN** und **DE** auf dem Startb
 
 Entpacke [My-Pet-Human-v1.0.0.zip](https://github.com/rupertgermann/my-pet-human/releases/download/v1.0.0/My-Pet-Human-v1.0.0.zip) und öffne **My-Pet-Human.html** in einem Browser mit WebGL 2. In dieser einen Datei stecken das Spiel, alle Grafiken, die Musik und die Geräusche.
 
-Dein Browser speichert nach jeder abgeschlossenen Aktion lokal, sofern er das Speichern erlaubt. GitHub Pages, ChatGPT Sites und die Offline-Datei haben getrennte Spielstände. Öffne zum Weiterspielen dieselbe Adresse im selben Browserprofil. Solange das Spiel geschlossen ist, ändern sich die Bedürfnisse deines Menschen nicht.
+Dein Browser speichert nach jeder abgeschlossenen Aktion lokal, sofern er das Speichern erlaubt. GitHub Pages, itch.io, ChatGPT Sites und die Offline-Datei haben getrennte Spielstände. Öffne zum Weiterspielen dieselbe Adresse im selben Browserprofil. Solange das Spiel geschlossen ist, ändern sich die Bedürfnisse deines Menschen nicht.
 
 ## Build
 
@@ -73,13 +73,15 @@ Die Tests prüfen die JavaScript-Syntax, die Bewegung, die Kollisionen und den T
 
 Die [Vorlagen für die Porträts](source/portraits/README.md) und die [verlustfreien Tonspuren](source/audio/README.md) liegen bei. Mit `npx playwright install chromium --only-shell` und `npm run test:touch` kannst du nach dem Build zwei gleichzeitige Berührungen testen. Der Test hält den Joystick gedrückt, lässt Loki springen und prüft die Landung auf der Decke und die anderen Aktionstasten.
 
-Die [Vorschaubilder für geteilte Links](source/share-card.mjs) erzeugst du nach dem Offline-Build mit `npx playwright install webkit` und `node source/share-card.mjs`. Beide Größen liegen dann in `test-results/share-card/`.
+Die [Vorschaubilder für geteilte Links](source/share-card.mjs) erzeugst du nach dem Offline-Build mit `npx playwright install webkit` und `node source/share-card.mjs`. Die beiden Vorschaubilder und das [Titelbild für itch.io](docs/itch-cover.jpg) im Format 630 × 500 Pixel liegen anschließend in `test-results/share-card/`.
 
 Zum lokalen Testen der Website reicht `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Öffne anschließend [das Spiel](http://127.0.0.1:8000/).
 
 Der optionale [Pre-Push-Hook](.githooks/pre-push) prüft den Commit, den du pushst. In einem frisch geklonten Repository aktivierst du ihn mit `git config core.hooksPath .githooks`. Falls du bereits Hooks nutzt, führe sie vorher zusammen.
 
-Der [Pages-Workflow](.github/workflows/pages.yml) startet bei jedem Push auf `main` oder manuell über Actions. Er prüft und baut das Spiel vor der Veröffentlichung. Die Veröffentlichung auf itch.io bleibt ausgeschaltet, bis du sie einrichtest.
+Die [Veröffentlichung](.github/workflows/pages.yml) startet bei jedem Push auf `main` oder manuell über Actions. Der Workflow testet das Spiel und prüft das öffentliche ZIP mit dem passenden Quellcode, den Originalmedien und der Offline-Version. Über **Quellcode & Lizenz** auf dem Startbildschirm kannst du genau diese Fassung herunterladen.
+
+GitHub Pages und [itch.io](https://rupger.itch.io/my-pet-human) verwenden dieselben Spieldateien. Nach der Veröffentlichung auf GitHub Pages aktualisiert Butler den Kanal `html5`, sofern sich die Dateien geändert haben. Dafür muss im Repository `ENABLE_ITCH_PUBLISH=true` gesetzt sein. Der Schlüssel `BUTLER_API_KEY` liegt in der GitHub-Umgebung `itch-io`, die nur Veröffentlichungen von `main` zulässt.
 
 ## Mitwirkende und Lizenz
 
