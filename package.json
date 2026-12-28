@@ -1,0 +1,24 @@
+{
+  "name": "my-pet-human",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node game/tooling/build.mjs My-Pet-Human.html",
+    "build:web": "node game/tooling/build.mjs --web",
+    "test": "node --test game/test/*.mjs",
+    "check": "node game/tooling/check.mjs && npm test",
+    "test:touch": "node game/tooling/two-thumb.mjs"
+  },
+  "dependencies": {
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/nunito": "6.0.1",
+    "@fontsource/silkscreen": "6.0.0",
+    "esbuild": "0.28.1",
+    "playwright": "1.66.1"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "description": "Play as a cat and look after a human in a tiny voxel apartment."
+}
