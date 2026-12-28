@@ -468,6 +468,11 @@ kbd{font:950 13px/1.05 Round,system-ui;background:#fff9dd;border:1.5px solid var
 @media (max-height:400px) and (orientation:landscape){
   #license{font-size:12px;padding:8px 11px}
 }
+/* Leave room for the host's fullscreen button in the lower right corner. */
+.embedded.touch #dock,.embedded:not(.touch) #action{right:max(48px,env(safe-area-inset-right))}
+@media (orientation:landscape){
+  .embedded #license{right:max(48px,env(safe-area-inset-right))}
+}
 #dialog .thumb-tip{display:none}
 .touch #dialog .thumb-tip{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#c8f1db;color:#24443e}
 #dialog.license{width:min(540px,100%);overflow-wrap:anywhere}

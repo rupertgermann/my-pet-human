@@ -1,6 +1,6 @@
 # My Pet Human
 
-**[Play on GitHub Pages](https://rupertgermann.github.io/my-pet-human/)** · [Play on ChatGPT Sites](https://my-pet-human.rg-sora.chatgpt.site/) · [Download v1.0.0 with source](https://github.com/rupertgermann/my-pet-human/releases/download/v1.0.0/My-Pet-Human-v1.0.0.zip)
+**[Play on GitHub Pages](https://rupertgermann.github.io/my-pet-human/)** · [Play on itch.io](https://rupger.itch.io/my-pet-human) · [Play on ChatGPT Sites](https://my-pet-human.rg-sora.chatgpt.site/) · [Download v1.0.0 with source](https://github.com/rupertgermann/my-pet-human/releases/download/v1.0.0/My-Pet-Human-v1.0.0.zip)
 
 **English** · [Deutsch](README.de.md)
 
@@ -56,7 +56,7 @@ Tap **EN** or **DE** on the title screen or in the pause menu. English is the de
 
 Unzip [My-Pet-Human-v1.0.0.zip](https://github.com/rupertgermann/my-pet-human/releases/download/v1.0.0/My-Pet-Human-v1.0.0.zip) and open **My-Pet-Human.html** in a browser with WebGL 2. That one file includes the game, graphics, music and sound effects.
 
-Your browser saves progress locally after each completed action if it allows storage. GitHub Pages, ChatGPT Sites and the offline file have separate saves. Return to the same address in the same browser profile to continue. Your human's needs stay put while the game is closed.
+Your browser saves progress locally after each completed action if it allows storage. GitHub Pages, itch.io, ChatGPT Sites and the offline file have separate saves. Return to the same address in the same browser profile to continue. Your human's needs stay put while the game is closed.
 
 ## Build
 
@@ -73,13 +73,15 @@ The checks cover JavaScript syntax, movement, collisions and daily routines. The
 
 The [portrait renderers](source/portraits/README.md) and [lossless audio sources](source/audio/README.md) are included. To test two simultaneous touches after building, run `npx playwright install chromium --only-shell` and `npm run test:touch`. Chromium holds the joystick while Loki jumps onto the quilt, then checks the other action buttons and the landing.
 
-To render the [sharing images](source/share-card.mjs) from the offline build, run `npx playwright install webkit` and `node source/share-card.mjs`. Both sizes appear in `test-results/share-card/`.
+To render the [sharing images](source/share-card.mjs) from the offline build, run `npx playwright install webkit` and `node source/share-card.mjs`. The two social previews and the 630 × 500 [itch.io cover](docs/itch-cover.jpg) appear in `test-results/share-card/`.
 
 To try the website locally, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist` and open [localhost](http://127.0.0.1:8000/).
 
 The optional [pre-push hook](.githooks/pre-push) checks the commit you're pushing. To enable it in a fresh clone, run `git config core.hooksPath .githooks`. If you already use hooks, combine them first.
 
-The [Pages workflow](.github/workflows/pages.yml) runs on pushes to `main` or manually from Actions. It checks and builds the game before deployment. Publishing to itch.io stays off until configured.
+The [deployment workflow](.github/workflows/pages.yml) runs on pushes to `main` or manually from Actions. It checks the game and verifies a public ZIP with the matching source, original media and offline game. Open **Source & license** on the title screen to download that build.
+
+GitHub Pages and [itch.io](https://rupger.itch.io/my-pet-human) use the same web files. After Pages deploys, Butler updates the `html5` channel only if the files have changed. The upload requires the repository variable `ENABLE_ITCH_PUBLISH=true` and the `BUTLER_API_KEY` secret in the `itch-io` environment, which only allows deployments from `main`.
 
 ## Credits and license
 
